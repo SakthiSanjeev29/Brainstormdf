@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brainstormdf — The Place of Digital Forensics</title>
+  <meta name="description" content="Brainstormdf is the place of digital forensics — a next-generation DFIR investigation platform for evidence preservation, artifact correlation, anomaly detection, and reporting." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- TOP BRAND BANNER: THE PLACE OF DIGITAL FORENSICS -->
+  <div class="place-banner" role="banner" aria-label="Platform Identifier">
+    <div class="place-banner-inner">
+      <div class="place-tag">
+        <span class="live-dot" aria-hidden="true"></span>
+        <strong>Brainstormdf</strong> — The Place of Digital Forensics
+      </div>
+      <div class="place-meta">
+        <span>DFIR Operations</span>
+        <span class="sep">•</span>
+        <span>Cryptographic Chain of Custody</span>
+        <span class="sep">•</span>
+        <span>Multi-Artifact Correlation</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. LANDING / LOGIN PORTAL -->
+  <section id="landing-view" class="landing" aria-label="Brainstormdf Welcome Portal">
+    <div class="landing-bg" aria-hidden="true">
+      <svg class="landing-grid-svg" viewBox="0 0 1200 740" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="socGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </radialGradient>
+          <pattern id="gridNet" width="46" height="46" patternUnits="userSpaceOnUse">
+            <path d="M 46 0 L 0 0 0 46" fill="none" stroke="rgba(255, 255, 255, 0.07)" stroke-width="1" />
+          </pattern>
+        </defs>
+        <rect width="1200" height="740" fill="url(#gridNet)" />
+        <circle cx="950" cy="190" r="260" fill="url(#socGlow)" />
+        <circle cx="210" cy="580" r="240" fill="url(#socGlow)" />
+        <g stroke="rgba(255, 255, 255, 0.2)" stroke-width="1.3" fill="none">
+          <path d="M140 500 L340 370 L580 410 L840 230 L1040 300" />
+          <path d="M340 370 L460 190 L740 150 L840 230" />
+          <path d="M580 410 L760 520 L990 460 L1040 300" />
+        </g>
+        <g fill="#ffffff">
+          <circle cx="140" cy="500" r="4" opacity="0.75" />
+          <circle cx="340" cy="370" r="5" opacity="0.9" />
+          <circle cx="580" cy="410" r="4" opacity="0.8" />
+          <circle cx="840" cy="230" r="6" />
+          <circle cx="1040" cy="300" r="4" opacity="0.8" />
+          <circle cx="460" cy="190" r="3.5" opacity="0.65" />
+          <circle cx="740" cy="150" r="4" opacity="0.8" />
+          <circle cx="760" cy="520" r="3.5" opacity="0.7" />
+          <circle cx="990" cy="460" r="4" opacity="0.75" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="landing-shell">
+      <header class="landing-topbar">
+        <div class="brand-lockup">
+          <div class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="24" height="24" fill="none">
+              <path d="M18 3L31 9.5V18.5C31 26.2 25.4 31.7 18 33.5C10.6 31.7 5 26.2 5 18.5V9.5L18 3Z" stroke="#ffffff" stroke-width="2" />
+              <path d="M12 17C12 13.6863 14.6863 11 18 11C21.3137 11 24 13.6863 24 17C24 20.3137 21.3137 23 18 23" stroke="#b3b3b3" stroke-width="2" stroke-linecap="round" />
+              <circle cx="18" cy="17" r="2.5" fill="#ffffff" />
+            </svg>
+          </div>
+          <div>
+            <span class="brand-name">Brainstormdf</span>
+            <span class="brand-tag">THE PLACE OF DIGITAL FORENSICS</span>
+          </div>
+        </div>
+        <div class="landing-badge">
+          <span class="live-dot" aria-hidden="true"></span>
+          Forensics Lab Workspace · Hackathon Ready
+        </div>
+      </header>
+
+      <div class="landing-grid">
+        <div class="landing-hero">
+          <div class="eyebrow">The Place of Digital Forensics Intelligence</div>
+          <h1>Digital Forensics Intelligence Platform</h1>
+          <p class="landing-desc">
+            <strong>Brainstormdf</strong> is the definitive place of digital forensics — a unified workspace to acquire, preserve, analyze, and correlate critical evidence with cryptographic integrity and intelligent anomaly detection.
+          </p>
+
+          <!-- WORKFLOW STORY STRIP IN LANDING -->
+          <div class="workflow-badge-strip" aria-label="Investigation Workflow Lifecycle">
+            <span class="wf-chip">Collect</span>
+            <span class="wf-sep" aria-hidden="true">→</span>
+            <span class="wf-chip">Preserve</span>
+            <span class="wf-sep" aria-hidden="true">→</span>
+            <span class="wf-chip">Analyze</span>
+            <span class="wf-sep" aria-hidden="true">→</span>
+            <span class="wf-chip">Correlate</span>
+            <span class="wf-sep" aria-hidden="true">→</span>
+            <span class="wf-chip">Detect</span>
+            <span class="wf-sep" aria-hidden="true">→</span>
+            <span class="wf-chip">Report</span>
+          </div>
+
+          <div class="landing-actions">
+            <button id="enter-dashboard-btn" class="btn btn-primary btn-lg" type="button">
+              <span>Enter Investigation Dashboard</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button id="landing-quick-lab-btn" class="btn btn-ghost btn-lg" type="button">
+              Open Evidence Lab
+            </button>
+          </div>
+
+          <div class="landing-trust">
+            <div>
+              <strong>SHA-256 Verified</strong>
+              <span>Zero-upload browser-local hash audits</span>
+            </div>
+            <div>
+              <strong>6 Core Parsers</strong>
+              <span>Browser, Filesystem, Net, Mobile, EXIF &amp; Logs</span>
+            </div>
+            <div>
+              <strong>Simulated AI Copilot</strong>
+              <span>Contextual confidence scoring for analysts</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="landing-panel glass-panel" aria-label="Analyst Authentication &amp; Case Snapshot">
+          <div class="panel-header-row">
+            <span class="mono-label">ACTIVE INVESTIGATION DOSSIER</span>
+            <span class="pill pill-green">ONLINE</span>
+          </div>
+          <div class="landing-case-preview">
+            <div class="preview-case-id">Lead Case · BDF-2026-041</div>
+            <h2>Endpoint &amp; Cloud Exfiltration Review</h2>
+            <p>Correlating raw disk image <code>disk.img</code>, mobile archive <code>phone.zip</code>, and Chromium SQLite profile artifacts.</p>
+          </div>
+          <div class="preview-metrics">
+            <div class="mini-stat">
+              <span>Integrity Verified</span>
+              <strong class="text-green">99.8%</strong>
+            </div>
+            <div class="mini-stat">
+              <span>Parsed Artifacts</span>
+              <strong>1,847</strong>
+            </div>
+            <div class="mini-stat">
+              <span>Security Alerts</span>
+              <strong class="text-amber">07</strong>
+            </div>
+          </div>
+          <div class="preview-session-form">
+            <label for="landing-analyst-input">Investigator Identity (Session Demo)</label>
+            <div class="session-input-row">
+              <input id="landing-analyst-input" type="text" value="Elena Vance · Lead DFIR Analyst" aria-label="Analyst identity" />
+            </div>
+            <p class="form-hint">Safe educational prototype · Synthetic evidence only · Client-side cryptographic validation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-shell" class="app-shell is-hidden">
+    <div id="mobile-backdrop" class="mobile-backdrop" aria-hidden="true"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-top">
+        <div class="brand-lockup">
+          <div class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="22" height="22" fill="none">
+              <path d="M18 3L31 9.5V18.5C31 26.2 25.4 31.7 18 33.5C10.6 31.7 5 26.2 5 18.5V9.5L18 3Z" stroke="#ffffff" stroke-width="2" />
+              <path d="M12 17C12 13.6863 14.6863 11 18 11C21.3137 11 24 13.6863 24 17C24 20.3137 21.3137 23 18 23" stroke="#b3b3b3" stroke-width="2" stroke-linecap="round" />
+              <circle cx="18" cy="17" r="2.5" fill="#ffffff" />
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <span class="brand-name">Brainstormdf</span>
+            <span class="brand-tag">THE PLACE OF DIGITAL FORENSICS</span>
+          </div>
+        </div>
+        <button id="close-mobile-nav" class="icon-btn mobile-only" type="button" aria-label="Close navigation menu">✕</button>
+      </div>
+
+      <nav class="side-nav" aria-label="Platform Modules">
+        <div class="nav-group-label">Operations</div>
+        <button class="nav-item active" data-view="dashboard" type="button">
+          <span class="nav-icon" aria-hidden="true">◈</span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="cases" type="button">
+          <span class="nav-icon" aria-hidden="true">▤</span>
+          <span>Case Management</span>
+          <span class="nav-badge" id="nav-badge-cases">0</span>
+        </button>
+
+        <div class="nav-group-label">Forensic Lab</div>
+        <button class="nav-item" data-view="evidence" type="button">
+          <span class="nav-icon" aria-hidden="true">◫</span>
+          <span>Evidence Lab</span>
+        </button>
+        <button class="nav-item" data-view="artifacts" type="button">
+          <span class="nav-icon" aria-hidden="true">⬡</span>
+          <span>Artifact Analysis</span>
+        </button>
+        <button class="nav-item" data-view="timeline" type="button">
+          <span class="nav-icon" aria-hidden="true">◷</span>
+          <span>Timeline</span>
+        </button>
+        <button class="nav-item" data-view="integrity" type="button">
+          <span class="nav-icon" aria-hidden="true">◇</span>
+          <span>Chain of Custody</span>
+        </button>
+
+        <div class="nav-group-label">Intelligence</div>
+        <button class="nav-item" data-view="assistant" type="button">
+          <span class="nav-icon" aria-hidden="true">✦</span>
+          <span>AI Forensics</span>
+          <span class="nav-pill">DEMO</span>
+        </button>
+        <button class="nav-item" data-view="threats" type="button">
+          <span class="nav-icon" aria-hidden="true">△</span>
+          <span>Threat Detection</span>
+          <span class="nav-badge warn" id="nav-badge-threats">0</span>
+        </button>
+        <button class="nav-item" data-view="reports" type="button">
+          <span class="nav-icon" aria-hidden="true">⎙</span>
+          <span>Reports</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="active-case-box">
+          <span class="mono-label">ACTIVE INVESTIGATION</span>
+          <strong id="sidebar-active-case">BDF-2026-041</strong>
+          <small id="sidebar-analyst-name">Elena Vance</small>
+        </div>
+        <div class="sidebar-footer-actions">
+          <button id="reset-demo-btn" class="btn btn-xs btn-ghost" type="button" data-tooltip="Restore default synthetic forensic sample data">Reset Demo</button>
+          <button id="back-landing-btn" class="btn btn-xs btn-ghost" type="button" data-tooltip="Return to Brainstormdf welcome portal">Portal</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- WORKSPACE AREA -->
+    <div class="workspace">
+      <!-- TOPBAR WITH BRAND & "THE PLACE OF DIGITAL FORENSICS" -->
+      <header class="topbar glass-panel">
+        <div class="topbar-left">
+          <button id="open-mobile-nav" class="icon-btn mobile-only" type="button" aria-label="Open navigation menu">☰</button>
+          <div class="topbar-title-group">
+            <div class="eyebrow" id="topbar-eyebrow">Brainstormdf · The Place of Digital Forensics</div>
+            <h1 id="topbar-title">Investigation Dashboard</h1>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="search-shortcut-wrap">
+            <label for="global-search" class="sr-only">Search Brainstormdf</label>
+            <input id="global-search" type="search" placeholder="Search cases, evidence ID, hash, artifact… ( / )" autocomplete="off" />
+          </div>
+
+          <div class="case-switcher">
+            <label for="active-case-select" class="sr-only">Active Investigation Scope</label>
+            <select id="active-case-select" aria-label="Select active case context"></select>
+          </div>
+
+          <div class="system-status" data-tooltip="Cryptographic hashing and local analysis engines operational">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Lab Operational</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- VISIBLE WORKFLOW STORY STRIP -->
+      <div class="workflow-strip" role="navigation" aria-label="Forensic Investigation Lifecycle">
+        <div class="workflow-label">INVESTIGATION LIFECYCLE:</div>
+        <div class="workflow-steps" id="workflow-steps">
+          <button class="wf-step" data-stage="collect" data-target="evidence" type="button" data-tooltip="Collect: Securely ingest & stage evidence files">
+            <span class="wf-num">01</span><span>Collect</span>
+          </button>
+          <span class="wf-arrow" aria-hidden="true">→</span>
+          <button class="wf-step" data-stage="preserve" data-target="integrity" type="button" data-tooltip="Preserve: Calculate SHA-256 & record chain of custody">
+            <span class="wf-num">02</span><span>Preserve</span>
+          </button>
+          <span class="wf-arrow" aria-hidden="true">→</span>
+          <button class="wf-step" data-stage="analyze" data-target="artifacts" type="button" data-tooltip="Analyze: Parse browser, filesystem, network, mobile & logs">
+            <span class="wf-num">03</span><span>Analyze</span>
+          </button>
+          <span class="wf-arrow" aria-hidden="true">→</span>
+          <button class="wf-step" data-stage="correlate" data-target="timeline" type="button" data-tooltip="Correlate: Reconstruct chronological event timeline">
+            <span class="wf-num">04</span><span>Correlate</span>
+          </button>
+          <span class="wf-arrow" aria-hidden="true">→</span>
+          <button class="wf-step" data-stage="detect" data-target="threats" type="button" data-tooltip="Detect: Surface anomalies, suspicious files & exfiltration">
+            <span class="wf-num">05</span><span>Detect</span>
+          </button>
+          <span class="wf-arrow" aria-hidden="true">→</span>
+          <button class="wf-step" data-stage="report" data-target="reports" type="button" data-tooltip="Report: Generate signed executive & technical forensic report">
+            <span class="wf-num">06</span><span>Report</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <main id="main-content" class="main-content" tabindex="-1">
+
+        <!-- 2. INVESTIGATION DASHBOARD -->
+        <section id="view-dashboard" class="view active" aria-labelledby="topbar-title">
+          <div class="kpi-grid" id="dashboard-kpis"></div>
+
+          <div class="dash-grid-primary">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Recent Investigation Activity</h2>
+                  <p class="panel-sub">Live telemetry stream across active cases</p>
+                </div>
+                <button class="btn btn-xs btn-ghost" data-jump="timeline" type="button">Full Timeline →</button>
+              </div>
+              <div id="dash-activity-list" class="activity-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Evidence Integrity Status</h2>
+                  <p class="panel-sub">Cryptographic hash verification breakdown</p>
+                </div>
+                <span class="pill pill-green">LIVE LEDGER</span>
+              </div>
+              <div class="integrity-summary-layout">
+                <div id="dash-integrity-donut" class="donut-container" aria-label="Evidence integrity donut chart"></div>
+                <div id="dash-integrity-list" class="compact-evidence-list"></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="dash-grid-secondary">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Investigation Progress</h2>
+                  <p class="panel-sub">Lifecycle stage completion per active case</p>
+                </div>
+                <button class="btn btn-xs btn-ghost" data-jump="cases" type="button">Manage Cases →</button>
+              </div>
+              <div id="dash-progress-list" class="progress-stack"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Threat &amp; Anomaly Statistics</h2>
+                  <p class="panel-sub">Flagged forensic indicators by severity</p>
+                </div>
+                <button class="btn btn-xs btn-ghost" data-jump="threats" type="button">Inspect Threats →</button>
+              </div>
+              <div id="dash-threat-chart" class="svg-chart-wrap"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3. CASE MANAGEMENT -->
+        <section id="view-cases" class="view" aria-label="Case Management">
+          <div class="cases-layout">
+            <article class="panel case-form-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Create New Investigation</h2>
+                  <p class="panel-sub">Initialize a structured forensic dossier in Brainstormdf</p>
+                </div>
+                <span class="pill pill-cyan">NEW CASE</span>
+              </div>
+              <form id="create-case-form" class="stacked-form">
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="case-id-input">Case ID</label>
+                    <input id="case-id-input" type="text" required placeholder="BDF-2026-045" />
+                  </div>
+                  <div class="field">
+                    <label for="case-priority-input">Priority</label>
+                    <select id="case-priority-input">
+                      <option value="Critical">Critical</option>
+                      <option value="High" selected>High</option>
+                      <option value="Medium">Medium</option>
+                      <option value="Low">Low</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="case-title-input">Investigation Title</label>
+                  <input id="case-title-input" type="text" required placeholder="e.g. Workstation Data Exfiltration Review" />
+                </div>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="case-investigator-input">Lead Investigator</label>
+                    <input id="case-investigator-input" type="text" required placeholder="Elena Vance" />
+                  </div>
+                  <div class="field">
+                    <label for="case-status-input">Initial Status</label>
+                    <select id="case-status-input">
+                      <option value="Open" selected>Open</option>
+                      <option value="In Progress">In Progress</option>
+                      <option value="Under Review">Under Review</option>
+                      <option value="Closed">Closed</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="case-notes-input">Scope &amp; Legal Authorization Summary</label>
+                  <textarea id="case-notes-input" rows="3" placeholder="Authorized forensic imaging, mobile correlation, and memory extraction…"></textarea>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit">Create Investigation</button>
+                  <button id="suggest-case-id-btn" class="btn btn-ghost" type="button">Auto-ID</button>
+                </div>
+              </form>
+            </article>
+
+            <article class="panel cases-table-panel">
+              <div class="panel-header wrap-header">
+                <div>
+                  <h2>Investigation Registry</h2>
+                  <p class="panel-sub">Select any case to filter the entire workspace</p>
+                </div>
+                <div class="toolbar">
+                  <input id="case-search" type="search" placeholder="Filter by ID, title, investigator…" aria-label="Search cases" />
+                  <select id="case-filter-status" aria-label="Filter by case status">
+                    <option value="all">All Statuses</option>
+                    <option value="Open">Open</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Under Review">Under Review</option>
+                    <option value="Closed">Closed</option>
+                  </select>
+                  <select id="case-filter-priority" aria-label="Filter by priority">
+                    <option value="all">All Priorities</option>
+                    <option value="Critical">Critical</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                  </select>
+                  <select id="case-sort" aria-label="Sort cases">
+                    <option value="newest">Newest First</option>
+                    <option value="priority">Highest Priority</option>
+                    <option value="id">Case ID (A–Z)</option>
+                  </select>
+                </div>
+              </div>
+              <div id="cases-list" class="cases-cards"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 4. EVIDENCE LAB -->
+        <section id="view-evidence" class="view" aria-label="Evidence Lab">
+          <div class="lab-banner">
+            <div>
+              <strong>Safe Frontend Forensic Intake Mode</strong>
+              <span>Files are inspected strictly client-side via JavaScript File API and SHA-256 hashing. Zero server upload, zero destructive actions.</span>
+            </div>
+            <span class="pill pill-cyan">READ-ONLY DEMO</span>
+          </div>
+
+          <div class="lab-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Evidence Intake &amp; Hashing</h2>
+                  <p class="panel-sub">Drop any local document/archive or test with synthetic samples</p>
+                </div>
+              </div>
+
+              <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Drop an evidence file here or press Enter to browse">
+                <input id="evidence-file-input" type="file" class="sr-only" />
+                <div class="drop-icon" aria-hidden="true">⌁</div>
+                <h3>Drop an evidence file here</h3>
+                <p>Computes cryptographic SHA-256 digest locally in your browser and normalizes metadata for chain-of-custody recording.</p>
+                <div class="drop-actions">
+                  <button id="browse-evidence-btn" class="btn btn-primary" type="button">Select Evidence File</button>
+                </div>
+              </div>
+
+              <div class="sample-loader">
+                <span class="mono-label">OR LOAD SYNTHETIC HACKATHON SAMPLES:</span>
+                <div class="sample-chips">
+                  <button class="chip-btn" data-sample="memdump" type="button">endpoint_mem_09.raw</button>
+                  <button class="chip-btn" data-sample="archive" type="button">exfil_staging.zip</button>
+                  <button class="chip-btn" data-sample="browser" type="button">places_history.sqlite</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Normalized Evidence Record</h2>
+                  <p class="panel-sub">Cryptographic digest, timestamps &amp; chain of custody</p>
+                </div>
+                <span id="lab-state-pill" class="pill">AWAITING INPUT</span>
+              </div>
+
+              <div id="lab-loading" class="loading-box is-hidden" aria-live="polite">
+                <div class="spinner" aria-hidden="true"></div>
+                <div>
+                  <strong>Computing SHA-256 &amp; Verifying Intake Digest…</strong>
+                  <p>Processing bytes with client-side cryptographic hashing.</p>
+                </div>
+              </div>
+
+              <div id="lab-empty" class="empty-state">
+                <div class="empty-icon" aria-hidden="true">◫</div>
+                <h3>No evidence staged yet</h3>
+                <p>Select a file on the left or click a synthetic demo sample to view instant SHA-256 verification and custody logging.</p>
+              </div>
+
+              <div id="lab-result" class="lab-result is-hidden">
+                <div class="meta-kv-grid" id="lab-meta-grid"></div>
+                <div class="lab-commit-bar">
+                  <button id="commit-evidence-btn" class="btn btn-primary" type="button">Commit to Active Case Ledger</button>
+                  <button id="send-lab-to-ai-btn" class="btn btn-ghost" type="button">Analyze with AI Copilot</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 5. ARTIFACT ANALYSIS -->
+        <section id="view-artifacts" class="view" aria-label="Artifact Analysis">
+          <div class="panel">
+            <div class="panel-header wrap-header">
+              <div>
+                <h2>Multi-Source Artifact Parser</h2>
+                <p class="panel-sub">Structured forensic records across 6 investigative domains</p>
+              </div>
+              <div class="toolbar">
+                <input id="artifact-search" type="search" placeholder="Search URL, IP, path, user, hash…" aria-label="Search artifacts" />
+                <select id="artifact-severity-filter" aria-label="Filter artifacts by severity">
+                  <option value="all">All Severities</option>
+                  <option value="Critical">Critical</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Info">Info</option>
+                </select>
+                <select id="artifact-sort" aria-label="Sort artifacts">
+                  <option value="time-desc">Timestamp (Newest)</option>
+                  <option value="time-asc">Timestamp (Oldest)</option>
+                  <option value="severity">Severity (Highest)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="artifact-tabs" class="category-tabs" role="tablist" aria-label="Artifact categories"></div>
+
+            <div class="artifact-split">
+              <div class="table-wrap">
+                <table class="data-table" id="artifact-table">
+                  <thead>
+                    <tr>
+                      <th>Artifact ID</th>
+                      <th>Timestamp (UTC)</th>
+                      <th>Summary / Source</th>
+                      <th>Evidence</th>
+                      <th>Risk</th>
+                    </tr>
+                  </thead>
+                  <tbody id="artifact-tbody"></tbody>
+                </table>
+                <div id="artifact-empty" class="empty-state is-hidden">
+                  <h3>No matching artifacts found</h3>
+                  <p>Clear search query or select another category or severity level.</p>
+                  <button id="clear-artifact-filters" class="btn btn-xs btn-ghost" type="button">Reset Filters</button>
+                </div>
+              </div>
+
+              <aside id="artifact-inspector" class="inspector-card" aria-label="Selected Artifact Inspector">
+                <div class="mono-label">ARTIFACT INSPECTOR</div>
+                <div id="artifact-inspector-body"></div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. TIMELINE RECONSTRUCTION -->
+        <section id="view-timeline" class="view" aria-label="Timeline Reconstruction">
+          <div class="panel">
+            <div class="panel-header wrap-header">
+              <div>
+                <h2>Chronological Incident Timeline</h2>
+                <p class="panel-sub">Cross-evidence event sequence reconstructed from endpoints, network &amp; cloud</p>
+              </div>
+              <div class="toolbar">
+                <input id="timeline-search" type="search" placeholder="Search event or evidence ID…" aria-label="Search timeline" />
+                <select id="timeline-category" aria-label="Filter timeline by category">
+                  <option value="all">All Categories</option>
+                  <option value="Acquisition">Acquisition</option>
+                  <option value="Filesystem">Filesystem</option>
+                  <option value="Browser">Browser</option>
+                  <option value="Network">Network</option>
+                  <option value="Anomaly">Anomaly</option>
+                  <option value="Case">Case</option>
+                </select>
+                <input id="timeline-date" type="date" aria-label="Filter timeline by date" />
+                <select id="timeline-sort" aria-label="Sort timeline">
+                  <option value="desc">Newest First</option>
+                  <option value="asc">Oldest First (Chronological)</option>
+                </select>
+                <button id="timeline-reset-btn" class="btn btn-xs btn-ghost" type="button">Clear</button>
+              </div>
+            </div>
+
+            <div id="timeline-density" class="timeline-density-strip" aria-label="Hourly timeline density"></div>
+            <div id="timeline-feed" class="timeline-feed"></div>
+            <div id="timeline-empty" class="empty-state is-hidden">
+              <h3>No timeline events found</h3>
+              <p>Try resetting filters or expanding the date range.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. INTEGRITY / CHAIN OF CUSTODY -->
+        <section id="view-integrity" class="view" aria-label="Integrity and Chain of Custody">
+          <div class="panel">
+            <div class="panel-header wrap-header">
+              <div>
+                <h2>Cryptographic Integrity &amp; Chain of Custody Ledger</h2>
+                <p class="panel-sub">Immutable SHA-256 verification and custodian activity audit</p>
+              </div>
+              <div class="toolbar">
+                <input id="integrity-search" type="search" placeholder="Search Evidence ID, hash, custodian…" aria-label="Search custody ledger" />
+                <select id="integrity-status-filter" aria-label="Filter by verification result">
+                  <option value="all">All Results</option>
+                  <option value="VERIFIED">VERIFIED</option>
+                  <option value="REVIEW">REVIEW</option>
+                  <option value="ALERT">ALERT</option>
+                </select>
+                <button id="verify-all-btn" class="btn btn-primary btn-sm" type="button">Re-Verify All Hashes</button>
+              </div>
+            </div>
+
+            <div id="integrity-loading" class="loading-box is-hidden" aria-live="polite">
+              <div class="spinner" aria-hidden="true"></div>
+              <div>
+                <strong>Running Batch SHA-256 Integrity Audit…</strong>
+                <p>Verifying recorded acquisition hashes against stored evidence signatures.</p>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Evidence ID</th>
+                    <th>Artifact / Case</th>
+                    <th>SHA-256 Digest</th>
+                    <th>Acquisition (UTC)</th>
+                    <th>Investigator</th>
+                    <th>Custody Status</th>
+                    <th>Verification</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="integrity-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. AI FORENSICS ASSISTANT -->
+        <section id="view-assistant" class="view" aria-label="AI Forensics Assistant">
+          <div class="ai-layout">
+            <article class="panel ai-context-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Analysis Context</h2>
+                  <p class="panel-sub">Active scope for the forensic copilot</p>
+                </div>
+                <span class="pill pill-amber" data-tooltip="Simulated local heuristic reasoning engine — safe hackathon demo">DEMO / SIMULATION</span>
+              </div>
+              <div class="field">
+                <label for="ai-evidence-select">Target Evidence / Case</label>
+                <select id="ai-evidence-select"></select>
+              </div>
+              <div id="ai-context-summary" class="ai-context-card"></div>
+
+              <div class="ai-prompts-block">
+                <span class="mono-label">QUICK ANALYST QUERIES</span>
+                <div class="prompt-chip-list">
+                  <button class="prompt-chip" data-prompt="Analyze this evidence." type="button">Analyze this evidence</button>
+                  <button class="prompt-chip" data-prompt="Identify suspicious artifacts and explain why." type="button">Why is this suspicious?</button>
+                  <button class="prompt-chip" data-prompt="Highlight key timeline events and exfiltration risk." type="button">Correlate timeline &amp; risk</button>
+                  <button class="prompt-chip" data-prompt="Recommend next defensive forensic steps." type="button">Next forensic steps</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel ai-chat-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Brainstormdf AI Forensics Copilot</h2>
+                  <p class="panel-sub">Simulated forensic reasoning with confidence scoring</p>
+                </div>
+                <button id="ai-clear-chat" class="btn btn-xs btn-ghost" type="button">Clear Thread</button>
+              </div>
+
+              <div id="ai-messages" class="ai-messages" aria-live="polite"></div>
+
+              <form id="ai-chat-form" class="ai-input-bar">
+                <label for="ai-input" class="sr-only">Ask the AI Forensics Copilot</label>
+                <input id="ai-input" type="text" placeholder="Ask: Analyze this evidence, explain suspicious archive, or summarize timeline…" autocomplete="off" />
+                <button class="btn btn-primary" type="submit">Send</button>
+              </form>
+            </article>
+          </div>
+        </section>
+
+        <!-- 9. THREAT / ANOMALY DETECTION -->
+        <section id="view-threats" class="view" aria-label="Threat and Anomaly Detection">
+          <div class="threat-charts-row">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Anomaly Distribution by Category</h2>
+                  <p class="panel-sub">Suspicious files, logins, devices, browser &amp; exfiltration</p>
+                </div>
+              </div>
+              <div id="threat-category-chart" class="svg-chart-wrap"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Severity &amp; Risk Posture</h2>
+                  <p class="panel-sub">Weighted threat severity breakdown</p>
+                </div>
+              </div>
+              <div id="threat-severity-chart" class="svg-chart-wrap"></div>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-header wrap-header">
+              <div>
+                <h2>Detected Threat &amp; Anomaly Indicators</h2>
+                <p class="panel-sub">Review forensic rationale and cycle triage status</p>
+              </div>
+              <div class="toolbar">
+                <select id="threat-cat-filter" aria-label="Filter threats by category">
+                  <option value="all">All Categories</option>
+                  <option value="Suspicious Files">Suspicious Files</option>
+                  <option value="Unusual Login Activity">Unusual Login Activity</option>
+                  <option value="Unknown Devices">Unknown Devices</option>
+                  <option value="Abnormal Browser Activity">Abnormal Browser Activity</option>
+                  <option value="Data Exfiltration Indicators">Data Exfiltration Indicators</option>
+                </select>
+                <select id="threat-sev-filter" aria-label="Filter threats by severity">
+                  <option value="all">All Severities</option>
+                  <option value="Critical">Critical</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+            </div>
+            <div id="threat-list" class="threat-cards"></div>
+          </article>
+        </section>
+
+        <!-- 10. REPORTS -->
+        <section id="view-reports" class="view" aria-label="Forensic Reports">
+          <div class="reports-layout">
+            <article class="panel report-builder no-print">
+              <div class="panel-header">
+                <div>
+                  <h2>Report Builder</h2>
+                  <p class="panel-sub">Select components for the investigation report</p>
+                </div>
+              </div>
+
+              <div class="stacked-form">
+                <div class="field">
+                  <label for="report-case-select">1. Target Investigation</label>
+                  <select id="report-case-select"></select>
+                </div>
+
+                <div class="field">
+                  <span class="field-label">2. Evidence Items</span>
+                  <div id="report-evidence-checks" class="check-group"></div>
+                </div>
+
+                <div class="field">
+                  <span class="field-label">3. Timeline Events</span>
+                  <div id="report-timeline-checks" class="check-group"></div>
+                </div>
+
+                <div class="field">
+                  <span class="field-label">4. Threat Findings</span>
+                  <div id="report-findings-checks" class="check-group"></div>
+                </div>
+
+                <div class="field">
+                  <label for="report-notes-input">Analyst Conclusion &amp; Assessment</label>
+                  <textarea id="report-notes-input" rows="3">Evidence correlation confirms unauthorized staging archive created followed by high-volume TLS outbound transmission to an unapproved file-drop endpoint. Cryptographic chain of custody remains valid; archive_07.zip quarantined for static sandbox analysis.</textarea>
+                </div>
+
+                <div class="form-actions">
+                  <button id="generate-report-btn" class="btn btn-primary" type="button">Generate Report Preview</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel report-preview-panel">
+              <div class="panel-header wrap-header no-print">
+                <div>
+                  <h2>Forensic Investigation Report Preview</h2>
+                  <p class="panel-sub">Executive summary &amp; technical chain of custody dossier</p>
+                </div>
+                <div class="toolbar">
+                  <button id="export-md-btn" class="btn btn-xs btn-ghost" type="button">Export Markdown</button>
+                  <button id="export-json-btn" class="btn btn-xs btn-ghost" type="button">Export JSON</button>
+                  <button id="print-report-btn" class="btn btn-xs btn-primary" type="button">Print / Save PDF</button>
+                </div>
+              </div>
+
+              <div id="report-loading" class="loading-box is-hidden" aria-live="polite">
+                <div class="spinner" aria-hidden="true"></div>
+                <div>
+                  <strong>Compiling Brainstormdf Investigation Dossier…</strong>
+                  <p>Formatting SHA-256 chain of custody, timeline sequence, and threat findings.</p>
+                </div>
+              </div>
+
+              <div id="report-preview-sheet" class="report-sheet"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer no-print">
+        Brainstormdf — The Place of Digital Forensics · Educational &amp; Hackathon Prototype · Synthetic Demo Evidence Only
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODAL FOR CUSTODY AUDIT -->
+  <div id="modal-backdrop" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow" id="modal-eyebrow">Audit Log</div>
+          <h2 id="modal-title">Chain of Custody</h2>
+        </div>
+        <button id="modal-close-btn" class="icon-btn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
